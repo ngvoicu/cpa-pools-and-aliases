@@ -1,3 +1,10 @@
+> [!WARNING]
+> **This plugin is deprecated and gets no further releases.** Pools are now part of
+> [Provimux](https://provimux.providers.dev/#pools), a self-hosted gateway built on CLIProxyAPI: one name of your own
+> on every account that can serve a model, made on its console's Models page. How the plugin's features map:
+> [Moving to Provimux](#moving-to-provimux). Past releases stay available; the rest of this page records what the
+> plugin does.
+
 <div align="center">
 
 <img src="assets/logo.svg" width="96" alt="Pools and Aliases logo">
@@ -18,6 +25,60 @@
 <img src="assets/streams.webp" width="640" alt="Ink-and-watercolour painting: five small streams in different colours run down from separate springs and flow into one calm green pool.">
 
 </div>
+
+## Moving to Provimux
+
+[Provimux](https://provimux.providers.dev) is a distribution of CLIProxyAPI, and an existing CLIProxyAPI setup works
+in it as it is. The plugin saved every pool as CLIProxyAPI's own aliases, so your pools keep working there without
+the plugin.
+
+| In this plugin | In Provimux |
+|---|---|
+| A pool | A name with several models under it: *New name* on the console's **Models** page; Provimux tries them by priority. In the config, the same `alias` on a row of each account (below); for logins, `oauth.model-alias` rows. |
+| Extra pools (`<name>/<model>`) | Any name of your own, with the accounts you put under it. |
+| *Switch to…*, removing a member | *Edit* on a name: rename it, add or take out models. Models an account must never serve: the **Excluded models** tab. |
+| Clean model lists (every pool listed under its plain id) | Not rewritten for you. Set the same **Name shown in model lists** (`display-name`) on each row of a name; the list shows the name of the account registered last. The Codex-format list no longer adds ` (Devin)` to a name Devin shares with other providers. |
+| Limits reported to clients (the pool's smallest) | Reported by Provimux itself: when several accounts serve one alias, the model lists report the smallest context window and output limit among them; `max-context-length` still wins. A name's **Details** shows the sizes and where each comes from. |
+| *Pools only* (`pools-only`) | **Serve only my names** (`models.only-my-names`). Stricter: other names are refused, not only hidden from the lists. A name counts as yours when a config row gives it as an `alias` or you **Keep** it; an alias that is only in a login's own file (where the plugin saved login members) needs *Keep*. The switch shows what would stop being served before it goes on. |
+| Cache hit rates per pool and member | **Savings**: daily totals kept across restarts, with cache reads and the hit rate, broken down by model, provider, host and account kind; requests and tokens also by the name your tools sent. Not by the hour, and not per account under a name. |
+| The plugin's page | The console's **Models** page ([provimux-ui](https://github.com/ngvoicu/provimux-ui), which Provimux downloads by itself). |
+
+The row form Provimux's README gives, here with one name on a Claude API key and on OpenRouter:
+
+```yaml
+api-keys:
+  claude:
+    - name: claude-key
+      keys:
+        - api-key: "sk-ant-..."
+      models:
+        - name: "claude-opus-5-5"
+          alias: "opus"
+openai-compatibility:
+  - name: openrouter
+    base-url: https://openrouter.ai/api/v1
+    models:
+      - name: anthropic/claude-opus-5.5
+        alias: opus
+```
+
+**Not in Provimux:**
+
+- **Cache levels** per member, the pool's one lifetime, the suggestions from measurements
+  ([groundtruth](https://github.com/ngvoicu/groundtruth)), and the flag on members that don't cache.
+- **The cache lifetime in model lists** (`prompt_cache_ttl_seconds`), which pi's CLIProxyAPI extension read to plan
+  cache refreshes for a pool.
+- **Limits you type for a pool**, and the flag with *Leave out* on a member whose limits are lower than the rest.
+  Provimux reports the smallest by itself; `max-context-length` still sets one on a row.
+- **New accounts joining on their own.** An account that serves the model under the name's own id serves it as
+  before; one that names it differently is added under the name on the Models page, whose picker suggests the models
+  that share the name's words.
+- **One model per pool.** A name may hold any models; nothing matches them across providers or refuses a different
+  one.
+
+**Does the plugin still work?** The record here: tested on CLIProxyAPI 8.0.50 and 8.0.53. The CI builds it and runs
+its own tests on every push, but never loads it into CLIProxyAPI, so nothing in this repository says whether it runs
+on later releases.
 
 ## Why
 
@@ -78,6 +139,8 @@ The full story, with screenshots: **[Pools for CLIProxyAPI](https://ngvoicu.dev/
 - **Nothing in the request path.** Pools are saved as CPA's own aliases. Remove the plugin and your pools keep working.
 
 ## Quick start
+
+For an existing installation; a new setup is better served by [Provimux](#moving-to-provimux).
 
 Requires CPA 8 with plugins enabled (tested on 8.0.50 and 8.0.53).
 
@@ -271,6 +334,8 @@ cp dist/cpa-pools-and-aliases.dylib ~/.cli-proxy-api/plugins/cpa-pools-and-alias
 ```
 
 ### Release
+
+The plugin is deprecated: no further releases. How releases were made:
 
 1. Bump `version` in `Cargo.toml`, add a `CHANGELOG.md` entry, commit.
 2. `git tag v1.0.1 && git push --tags`

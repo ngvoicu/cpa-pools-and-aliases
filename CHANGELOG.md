@@ -1,5 +1,8 @@
 # Changelog
 
+**Deprecated on 2026-11-25:** 2.2.1 is the last release; pools are now part of
+[Provimux](https://provimux.providers.dev/#pools) (see the README's "Moving to Provimux").
+
 ## 2.2.1 — 2026-11-16
 
 - **The tooltip of a pool without a cache lifetime no longer says it isn't warmed.** With a member that doesn't
