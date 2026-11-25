@@ -1,5 +1,5 @@
 > [!WARNING]
-> **This plugin is deprecated and gets no further releases.** Pools are now part of
+> **This plugin is deprecated and archived: no further releases, issues are closed.** Pools are now part of
 > [Provimux](https://provimux.providers.dev/#pools), a self-hosted gateway built on CLIProxyAPI: one name of your own
 > on every account that can serve a model, made on its console's Models page. How the plugin's features map:
 > [Moving to Provimux](#moving-to-provimux). Past releases stay available; the rest of this page records what the
@@ -335,7 +335,7 @@ cp dist/cpa-pools-and-aliases.dylib ~/.cli-proxy-api/plugins/cpa-pools-and-alias
 
 ### Release
 
-The plugin is deprecated: no further releases. How releases were made:
+The plugin is deprecated and archived: no further releases. How releases were made:
 
 1. Bump `version` in `Cargo.toml`, add a `CHANGELOG.md` entry, commit.
 2. `git tag v1.0.1 && git push --tags`
